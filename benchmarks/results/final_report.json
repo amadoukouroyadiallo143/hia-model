@@ -1,0 +1,754 @@
+{
+  "timestamp": "2025-08-10 22:46:10",
+  "summary": {
+    "tokenizer_rank": 5,
+    "training_throughput": 1928.371301809154,
+    "model_params": 7406880,
+    "cuda_acceleration": "Non disponible"
+  },
+  "detailed_results": {
+    "tokenizer": {
+      "speed": {
+        "encode": {
+          "HIA-Tokenizer": {
+            "avg_time_ms": 0.10409599970444106,
+            "std_time_ms": 1.0243658261831554,
+            "chars_per_sec": 66976637.14067346,
+            "tokens_per_sec": 56150092.3819903
+          },
+          "hf-gpt2": {
+            "avg_time_ms": 4.394989999564132,
+            "std_time_ms": 0.5510811724700638,
+            "chars_per_sec": 1586351.732470709,
+            "tokens_per_sec": 298749.25770712004
+          },
+          "hf-bert-base-uncased": {
+            "avg_time_ms": 5.125894999800948,
+            "std_time_ms": 0.5547207377157227,
+            "chars_per_sec": 1360152.7148470152,
+            "tokens_per_sec": 255565.12570992394
+          },
+          "hf-DialoGPT-medium": {
+            "avg_time_ms": 4.254122000420466,
+            "std_time_ms": 0.5743894867922792,
+            "chars_per_sec": 1638881.0662484309,
+            "tokens_per_sec": 308641.83017558657
+          },
+          "hf-bart-base": {
+            "avg_time_ms": 3.912231999274809,
+            "std_time_ms": 0.537314623611721,
+            "chars_per_sec": 1782102.9022032346,
+            "tokens_per_sec": 335614.04340115417
+          }
+        },
+        "decode": {
+          "HIA-Tokenizer": {
+            "avg_time_ms": 0.9689679996517953,
+            "tokens_per_sec": 6032190.951714028
+          },
+          "hf-gpt2": {
+            "avg_time_ms": 0.7032789997174405,
+            "tokens_per_sec": 1866968.8708571277
+          },
+          "hf-bert-base-uncased": {
+            "avg_time_ms": 2.872796000010567,
+            "tokens_per_sec": 456001.74881724344
+          },
+          "hf-DialoGPT-medium": {
+            "avg_time_ms": 0.6243750012072269,
+            "tokens_per_sec": 2102902.8988369475
+          },
+          "hf-bart-base": {
+            "avg_time_ms": 0.5890439996437635,
+            "tokens_per_sec": 2229035.5233124583
+          }
+        },
+        "throughput": {
+          "HIA-Tokenizer": {
+            "encode_throughput": 66976637.14067346,
+            "decode_throughput": 6032190.951714028,
+            "total_tokens": 5845
+          },
+          "hf-gpt2": {
+            "encode_throughput": 1586351.732470709,
+            "decode_throughput": 1866968.8708571277,
+            "total_tokens": 1313
+          },
+          "hf-bert-base-uncased": {
+            "encode_throughput": 1360152.7148470152,
+            "decode_throughput": 456001.74881724344,
+            "total_tokens": 1310
+          },
+          "hf-DialoGPT-medium": {
+            "encode_throughput": 1638881.0662484309,
+            "decode_throughput": 2102902.8988369475,
+            "total_tokens": 1313
+          },
+          "hf-bart-base": {
+            "encode_throughput": 1782102.9022032346,
+            "decode_throughput": 2229035.5233124583,
+            "total_tokens": 1313
+          }
+        }
+      },
+      "compression": {
+        "HIA-Tokenizer": {
+          "by_category": {
+            "short_english": {
+              "bytes": 71,
+              "tokens": 62,
+              "compression_ratio": 1.1451612903225807
+            },
+            "long_english": {
+              "bytes": 6970,
+              "tokens": 5845,
+              "compression_ratio": 1.1924721984602225
+            },
+            "multilingual": {
+              "bytes": 283,
+              "tokens": 258,
+              "compression_ratio": 1.0968992248062015
+            },
+            "code": {
+              "bytes": 332,
+              "tokens": 279,
+              "compression_ratio": 1.189964157706093
+            },
+            "noisy": {
+              "bytes": 186,
+              "tokens": 163,
+              "compression_ratio": 1.1411042944785277
+            },
+            "cjk": {
+              "bytes": 328,
+              "tokens": 320,
+              "compression_ratio": 1.025
+            },
+            "technical": {
+              "bytes": 498,
+              "tokens": 449,
+              "compression_ratio": 1.1091314031180401
+            }
+          },
+          "overall": {
+            "total_bytes": 8668,
+            "total_tokens": 7376,
+            "compression_ratio": 1.1751626898047722
+          }
+        },
+        "hf-gpt2": {
+          "by_category": {
+            "short_english": {
+              "bytes": 71,
+              "tokens": 19,
+              "compression_ratio": 3.736842105263158
+            },
+            "long_english": {
+              "bytes": 6970,
+              "tokens": 1314,
+              "compression_ratio": 5.3044140030441405
+            },
+            "multilingual": {
+              "bytes": 283,
+              "tokens": 145,
+              "compression_ratio": 1.9517241379310344
+            },
+            "code": {
+              "bytes": 332,
+              "tokens": 99,
+              "compression_ratio": 3.3535353535353534
+            },
+            "noisy": {
+              "bytes": 186,
+              "tokens": 67,
+              "compression_ratio": 2.7761194029850746
+            },
+            "cjk": {
+              "bytes": 328,
+              "tokens": 192,
+              "compression_ratio": 1.7083333333333333
+            },
+            "technical": {
+              "bytes": 498,
+              "tokens": 77,
+              "compression_ratio": 6.467532467532467
+            }
+          },
+          "overall": {
+            "total_bytes": 8668,
+            "total_tokens": 1913,
+            "compression_ratio": 4.531102979613173
+          }
+        },
+        "hf-bert-base-uncased": {
+          "by_category": {
+            "short_english": {
+              "bytes": 71,
+              "tokens": 19,
+              "compression_ratio": 3.736842105263158
+            },
+            "long_english": {
+              "bytes": 6970,
+              "tokens": 1310,
+              "compression_ratio": 5.320610687022901
+            },
+            "multilingual": {
+              "bytes": 283,
+              "tokens": 96,
+              "compression_ratio": 2.9479166666666665
+            },
+            "code": {
+              "bytes": 332,
+              "tokens": 98,
+              "compression_ratio": 3.3877551020408165
+            },
+            "noisy": {
+              "bytes": 186,
+              "tokens": 50,
+              "compression_ratio": 3.72
+            },
+            "cjk": {
+              "bytes": 328,
+              "tokens": 146,
+              "compression_ratio": 2.2465753424657535
+            },
+            "technical": {
+              "bytes": 498,
+              "tokens": 85,
+              "compression_ratio": 5.858823529411764
+            }
+          },
+          "overall": {
+            "total_bytes": 8668,
+            "total_tokens": 1804,
+            "compression_ratio": 4.804878048780488
+          }
+        },
+        "hf-DialoGPT-medium": {
+          "by_category": {
+            "short_english": {
+              "bytes": 71,
+              "tokens": 19,
+              "compression_ratio": 3.736842105263158
+            },
+            "long_english": {
+              "bytes": 6970,
+              "tokens": 1314,
+              "compression_ratio": 5.3044140030441405
+            },
+            "multilingual": {
+              "bytes": 283,
+              "tokens": 145,
+              "compression_ratio": 1.9517241379310344
+            },
+            "code": {
+              "bytes": 332,
+              "tokens": 99,
+              "compression_ratio": 3.3535353535353534
+            },
+            "noisy": {
+              "bytes": 186,
+              "tokens": 67,
+              "compression_ratio": 2.7761194029850746
+            },
+            "cjk": {
+              "bytes": 328,
+              "tokens": 192,
+              "compression_ratio": 1.7083333333333333
+            },
+            "technical": {
+              "bytes": 498,
+              "tokens": 77,
+              "compression_ratio": 6.467532467532467
+            }
+          },
+          "overall": {
+            "total_bytes": 8668,
+            "total_tokens": 1913,
+            "compression_ratio": 4.531102979613173
+          }
+        },
+        "hf-bart-base": {
+          "by_category": {
+            "short_english": {
+              "bytes": 71,
+              "tokens": 19,
+              "compression_ratio": 3.736842105263158
+            },
+            "long_english": {
+              "bytes": 6970,
+              "tokens": 1314,
+              "compression_ratio": 5.3044140030441405
+            },
+            "multilingual": {
+              "bytes": 283,
+              "tokens": 145,
+              "compression_ratio": 1.9517241379310344
+            },
+            "code": {
+              "bytes": 332,
+              "tokens": 99,
+              "compression_ratio": 3.3535353535353534
+            },
+            "noisy": {
+              "bytes": 186,
+              "tokens": 67,
+              "compression_ratio": 2.7761194029850746
+            },
+            "cjk": {
+              "bytes": 328,
+              "tokens": 192,
+              "compression_ratio": 1.7083333333333333
+            },
+            "technical": {
+              "bytes": 498,
+              "tokens": 77,
+              "compression_ratio": 6.467532467532467
+            }
+          },
+          "overall": {
+            "total_bytes": 8668,
+            "total_tokens": 1913,
+            "compression_ratio": 4.531102979613173
+          }
+        }
+      },
+      "multilingual": {
+        "HIA-Tokenizer": {
+          "chinese": {
+            "success_rate": 0.0,
+            "avg_compression": 0.0,
+            "encoding_errors": 0,
+            "decoding_errors": 10
+          },
+          "arabic": {
+            "success_rate": 1.0,
+            "avg_compression": 1.0704225352112677,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "japanese": {
+            "success_rate": 0.0,
+            "avg_compression": 0.0,
+            "encoding_errors": 0,
+            "decoding_errors": 10
+          },
+          "korean": {
+            "success_rate": 1.0,
+            "avg_compression": 1.0677966101694916,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "emoji": {
+            "success_rate": 0.0,
+            "avg_compression": 0.0,
+            "encoding_errors": 0,
+            "decoding_errors": 10
+          },
+          "mixed": {
+            "success_rate": 1.0,
+            "avg_compression": 1.1200000000000003,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          }
+        },
+        "hf-gpt2": {
+          "chinese": {
+            "success_rate": 1.0,
+            "avg_compression": 1.6800000000000002,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "arabic": {
+            "success_rate": 1.0,
+            "avg_compression": 1.9,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "japanese": {
+            "success_rate": 1.0,
+            "avg_compression": 2.423076923076923,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "korean": {
+            "success_rate": 1.0,
+            "avg_compression": 1.125,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "emoji": {
+            "success_rate": 1.0,
+            "avg_compression": 1.4090909090909094,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "mixed": {
+            "success_rate": 1.0,
+            "avg_compression": 1.8666666666666667,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          }
+        },
+        "hf-bert-base-uncased": {
+          "chinese": {
+            "success_rate": 1.0,
+            "avg_compression": 3.0,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "arabic": {
+            "success_rate": 1.0,
+            "avg_compression": 2.111111111111111,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "japanese": {
+            "success_rate": 1.0,
+            "avg_compression": 3.0,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "korean": {
+            "success_rate": 1.0,
+            "avg_compression": 1.7027027027027022,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "emoji": {
+            "success_rate": 0.0,
+            "avg_compression": 0.0,
+            "encoding_errors": 0,
+            "decoding_errors": 10
+          },
+          "mixed": {
+            "success_rate": 1.0,
+            "avg_compression": 3.111111111111111,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          }
+        },
+        "hf-DialoGPT-medium": {
+          "chinese": {
+            "success_rate": 1.0,
+            "avg_compression": 1.6800000000000002,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "arabic": {
+            "success_rate": 1.0,
+            "avg_compression": 1.9,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "japanese": {
+            "success_rate": 1.0,
+            "avg_compression": 2.423076923076923,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "korean": {
+            "success_rate": 1.0,
+            "avg_compression": 1.125,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "emoji": {
+            "success_rate": 1.0,
+            "avg_compression": 1.4090909090909094,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "mixed": {
+            "success_rate": 1.0,
+            "avg_compression": 1.8666666666666667,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          }
+        },
+        "hf-bart-base": {
+          "chinese": {
+            "success_rate": 1.0,
+            "avg_compression": 1.6800000000000002,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "arabic": {
+            "success_rate": 1.0,
+            "avg_compression": 1.9,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "japanese": {
+            "success_rate": 1.0,
+            "avg_compression": 2.423076923076923,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "korean": {
+            "success_rate": 1.0,
+            "avg_compression": 1.125,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "emoji": {
+            "success_rate": 1.0,
+            "avg_compression": 1.4090909090909094,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          },
+          "mixed": {
+            "success_rate": 1.0,
+            "avg_compression": 1.8666666666666667,
+            "encoding_errors": 0,
+            "decoding_errors": 0
+          }
+        }
+      },
+      "robustness": {
+        "HIA-Tokenizer": {
+          "total_score": 0.8513487282987265,
+          "category_scores": {
+            "typos": 0.8677387914230019,
+            "case_variations": 0.8704890788224121,
+            "punctuation": 0.9318181818181818,
+            "whitespace": 0.7435603345280765,
+            "repetition": 0.8431372549019608
+          }
+        },
+        "hf-gpt2": {
+          "total_score": 1.0,
+          "category_scores": {
+            "typos": 1.0,
+            "case_variations": 1.0,
+            "punctuation": 1.0,
+            "whitespace": 1.0,
+            "repetition": 1.0
+          }
+        },
+        "hf-bert-base-uncased": {
+          "total_score": 0.9732377538829151,
+          "category_scores": {
+            "typos": 1.0,
+            "case_variations": 1.0,
+            "punctuation": 1.0,
+            "whitespace": 0.8661887694145758,
+            "repetition": 1.0
+          }
+        },
+        "hf-DialoGPT-medium": {
+          "total_score": 1.0,
+          "category_scores": {
+            "typos": 1.0,
+            "case_variations": 1.0,
+            "punctuation": 1.0,
+            "whitespace": 1.0,
+            "repetition": 1.0
+          }
+        },
+        "hf-bart-base": {
+          "total_score": 1.0,
+          "category_scores": {
+            "typos": 1.0,
+            "case_variations": 1.0,
+            "punctuation": 1.0,
+            "whitespace": 1.0,
+            "repetition": 1.0
+          }
+        }
+      },
+      "memory": {
+        "HIA-Tokenizer": {
+          "memory_used_mb": 0.0234375,
+          "processing_time_s": 0.07972931861877441,
+          "tokens_generated": 58450,
+          "memory_per_token_kb": 0.00041060735671514116
+        },
+        "hf-gpt2": {
+          "memory_used_mb": 0.984375,
+          "processing_time_s": 0.052759408950805664,
+          "tokens_generated": 13121,
+          "memory_per_token_kb": 0.07682341284963036
+        },
+        "hf-bert-base-uncased": {
+          "memory_used_mb": 1.4609375,
+          "processing_time_s": 0.06774282455444336,
+          "tokens_generated": 13100,
+          "memory_per_token_kb": 0.11419847328244274
+        },
+        "hf-DialoGPT-medium": {
+          "memory_used_mb": 0.07421875,
+          "processing_time_s": 0.04663228988647461,
+          "tokens_generated": 13121,
+          "memory_per_token_kb": 0.005792241445011813
+        },
+        "hf-bart-base": {
+          "memory_used_mb": 0.015625,
+          "processing_time_s": 0.04638051986694336,
+          "tokens_generated": 13121,
+          "memory_per_token_kb": 0.0012194192515814343
+        }
+      },
+      "global_analysis": {
+        "rankings": {
+          "overall": [
+            {
+              "name": "hf-bart-base",
+              "score": 0.9132763550710777
+            },
+            {
+              "name": "hf-DialoGPT-medium",
+              "score": 0.9132717822488843
+            },
+            {
+              "name": "hf-gpt2",
+              "score": 0.9132007510774797
+            },
+            {
+              "name": "hf-bert-base-uncased",
+              "score": 0.8813219701894794
+            },
+            {
+              "name": "HIA-Tokenizer",
+              "score": 0.6996484022975079
+            }
+          ],
+          "by_metric": {
+            "speed": [
+              {
+                "name": "HIA-Tokenizer",
+                "score": 1.0
+              },
+              {
+                "name": "hf-gpt2",
+                "score": 1.0
+              },
+              {
+                "name": "hf-bert-base-uncased",
+                "score": 1.0
+              },
+              {
+                "name": "hf-DialoGPT-medium",
+                "score": 1.0
+              },
+              {
+                "name": "hf-bart-base",
+                "score": 1.0
+              }
+            ],
+            "compression": [
+              {
+                "name": "hf-bert-base-uncased",
+                "score": 0.600609756097561
+              },
+              {
+                "name": "hf-gpt2",
+                "score": 0.5663878724516467
+              },
+              {
+                "name": "hf-DialoGPT-medium",
+                "score": 0.5663878724516467
+              },
+              {
+                "name": "hf-bart-base",
+                "score": 0.5663878724516467
+              },
+              {
+                "name": "HIA-Tokenizer",
+                "score": 0.14689533622559653
+              }
+            ],
+            "multilingual": [
+              {
+                "name": "hf-gpt2",
+                "score": 1.0
+              },
+              {
+                "name": "hf-DialoGPT-medium",
+                "score": 1.0
+              },
+              {
+                "name": "hf-bart-base",
+                "score": 1.0
+              },
+              {
+                "name": "hf-bert-base-uncased",
+                "score": 0.8333333333333334
+              },
+              {
+                "name": "HIA-Tokenizer",
+                "score": 0.5
+              }
+            ],
+            "robustness": [
+              {
+                "name": "hf-gpt2",
+                "score": 1.0
+              },
+              {
+                "name": "hf-DialoGPT-medium",
+                "score": 1.0
+              },
+              {
+                "name": "hf-bart-base",
+                "score": 1.0
+              },
+              {
+                "name": "hf-bert-base-uncased",
+                "score": 0.9732377538829151
+              },
+              {
+                "name": "HIA-Tokenizer",
+                "score": 0.8513487282987265
+              }
+            ],
+            "memory": [
+              {
+                "name": "HIA-Tokenizer",
+                "score": 0.9999958939264328
+              },
+              {
+                "name": "hf-bart-base",
+                "score": 0.9999878058074841
+              },
+              {
+                "name": "hf-DialoGPT-medium",
+                "score": 0.9999420775855499
+              },
+              {
+                "name": "hf-gpt2",
+                "score": 0.9992317658715036
+              },
+              {
+                "name": "hf-bert-base-uncased",
+                "score": 0.9988580152671755
+              }
+            ]
+          }
+        },
+        "recommendations": [
+          "🏆 Meilleur tokenizer global: hf-bart-base",
+          "⚡ Plus rapide: HIA-Tokenizer",
+          "🗜️ Meilleure compression: hf-bert-base-uncased",
+          "🌍 Meilleur multilingue: hf-gpt2",
+          "🛡️ Plus robuste: hf-gpt2"
+        ],
+        "summary": {}
+      }
+    },
+    "cuda": {
+      "cuda_available": false
+    },
+    "training": {
+      "model_params": 7406880,
+      "batch_size": 4,
+      "sequence_length": 50,
+      "forward_pass_time_s": 0.1037144660949707,
+      "throughput_tokens_per_sec": 1928.371301809154,
+      "loss_value": 188.4772186279297,
+      "memory_allocated_mb": 0
+    }
+  },
+  "achievements": [],
+  "recommendations": []
+}

@@ -1,0 +1,224 @@
+# Configuration HIA Test - Entraînement rapide pour tests
+# Basé sur hia_75m_optimized.yaml avec paramètres réduits
+
+model:
+  # Architecture de base (réduction ~40% de la taille)
+  vocab_size: 3261
+  hidden_size: 512          # Réduit de 768 -> 512
+  num_layers: 24            # Réduit de 32 -> 24
+  num_attention_heads: 8    # Réduit de 12 -> 8
+  num_key_value_heads: 2    # Réduit de 4 -> 2 (GQA plus agressif)
+  intermediate_size: 1024   # Réduit de 2048 -> 1024
+  max_position_embeddings: 16384  # Augmenté pour meilleur contexte
+
+  # Configuration Mamba optimisée
+  mamba_d_state: 12         # Réduit de 16 -> 12
+  mamba_d_conv: 4
+  mamba_expand: 2
+
+  # Configuration Attention hiérarchique
+  sliding_window_size: 1024 # Augmenté de 512 -> 1024
+  hierarchical_levels: 3    # Nouveaux: attention multi-échelle
+  dynamic_window: true      # Nouveau: fenêtre adaptative
+  memory_tokens: 64         # Nouveau: tokens de mémoire
+
+  # Configuration générale
+  layer_norm_epsilon: 0.00001
+  use_cache: true
+  tie_word_embeddings: true
+
+  # Ratios d'architecture hybride adaptative
+  mamba_ratio: 0.6          # Réduit à 60%
+  attention_ratio: 0.3      # Augmenté à 30% 
+  mlp_ratio: 0.1
+  adaptive_routing: true    # Nouveau: routage adaptatif
+
+  # Optimisations architecture
+  attn_impl: "hierarchical_sdpa"  # Nouveau: SDPA hiérarchique
+  rope_theta: 10000.0
+  rope_scaling: "dynamic"   # Nouveau: scaling adaptatif RoPE
+  
+  # Nouvelles fonctionnalités v2
+  complexity_detection: true      # Détection complexité automatique
+  expert_routing: true           # Routage vers experts spécialisés
+  early_exit: true              # Sortie précoce si confiant
+  cross_layer_sharing: true     # Partage contexte entre couches
+  
+  # Optimisations mémoire
+  low_rank_decomposition: true   # Décomposition rang faible
+  dynamic_sparsity: 0.1         # Sparsité dynamique 10%
+  shared_embeddings: true       # Partage embeddings input/output
+  
+  # Support multi-modal
+  multimodal_support: true
+  visual_tokens: true
+  audio_tokens: true
+  code_tokens: true
+  structured_tokens: true
+
+tokenizer:
+  vocab_size: 3261
+  adaptive_compression: true
+  min_compression_ratio: 2.5    # Augmenté pour meilleure compression
+  max_compression_ratio: 10.0
+  use_bit_level: true
+  use_byte_level: true
+  use_char_level: true
+  use_subword_level: true
+  use_word_level: true
+  use_gpu: true
+  parallel_threads: 8
+  cache_size: 15000             # Augmenté
+  granularity_predictor:
+    enabled: true
+    model_path: null
+    confidence_threshold: 0.7   # Augmenté pour plus de précision
+  training_data: null
+  training_config:
+    bit_bpe_merges: 750         # Augmenté
+    byte_span_epochs: 7         # Augmenté
+    neural_bpe_merges: 1500     # Augmenté
+
+data:
+  train_path: "data/train.jsonl"
+  val_path: "data/val.jsonl"
+  tokenizer_path: "outputs/hia_tokenizer"
+  max_train_samples: 100        # TEST: Valeur demandée
+  max_val_samples: 50           # TEST: Valeur demandée
+  max_length: 512               # TEST: Réduit pour rapidité
+  pad_token_id: 0
+  num_workers: 4                # TEST: Réduit
+  shuffle_buffer_size: 1000     # TEST: Réduit
+  cache_dir: "data/cache_test"
+  
+  # Nouveaux paramètres v2
+  progressive_length: false     # TEST: Désactivé pour rapidité
+  curriculum_learning: false   # TEST: Désactivé pour rapidité
+  multi_task_learning: false   # TEST: Désactivé pour rapidité
+
+training:
+  optimizer: "adamw"            # TEST: Standard (pas 8bit)
+  learning_rate: 0.0001           
+  weight_decay: 0.01           
+  max_grad_norm: 1.0           
+  warmup_steps: 5               # TEST: Très réduit
+  max_steps: 20                 # TEST: Valeur demandée
+  scheduler: "linear"           # TEST: Plus simple
+  min_lr_ratio: 0.1            
+  batch_size: 1                 # TEST: Valeur demandée
+  eval_batch_size: 1            # TEST: Valeur demandée
+  gradient_accumulation_steps: 1 # TEST: Pas d'accumulation
+
+  # Precision et mémoire avancées
+  mixed_precision: "fp16"       # TEST: Standard FP16
+  gradient_checkpointing: false # TEST: Désactivé pour rapidité
+  activation_checkpointing: false # TEST: Désactivé
+  memory_efficient_attention: false # TEST: Désactivé
+  dynamic_quantization: false   # TEST: Désactivé
+
+  # Techniques d'entraînement avancées
+  distillation: false           # TEST: Désactivé
+  progressive_growing: false    # TEST: Désactivé
+  layer_dropout: 0.0            # TEST: Désactivé
+
+  # Sauvegarde et évaluation
+  save_steps: 1000000           # TEST: Valeur demandée (pas de sauvegarde)
+  eval_steps: 5                 # TEST: Valeur demandée
+  logging_steps: 2              # TEST: Valeur demandée
+  wandb_project: "hia-model-test"
+  log_level: "INFO"
+
+  # Optimisations runtime v2
+  compile_model: false          # TEST: Désactivé (no_compile_model)
+  compile_mode: "default"      
+  use_flash_attention: false    # TEST: Désactivé pour compatibilité
+  dataloader_num_workers: 2     # TEST: Réduit
+  pin_memory: false             # TEST: Désactivé
+  persistent_workers: false     # TEST: Désactivé
+
+evaluation:
+  metrics:
+    - "perplexity"
+  eval_datasets: []             # TEST: Pas d'évaluation dataset
+  max_eval_samples: 50          # TEST: Réduit
+  generation_max_length: 64     # TEST: Très réduit
+  generation_temperature: 0.8
+  generation_top_p: 0.9
+  generation_top_k: 40
+  repetition_penalty: 1.15
+
+# Sections simplifiées pour test
+optimization:
+  kernel_fusion: false
+  memory_planning: false
+  pipeline_parallelism: false
+  tensor_parallelism: false
+  speculative_decoding: false
+  parallel_sampling: 1
+  cache_compression: "none"
+  early_exit_threshold: 0.95
+  
+  quantization:
+    enabled: false
+  
+  pruning:
+    enabled: false
+    
+  knowledge_distillation:
+    enabled: false
+
+deployment:
+  export_formats:
+    - "pytorch"
+  
+  inference_optimization:
+    batch_size: 1
+    max_sequence_length: 512
+    use_kv_cache: true
+    use_speculative_decoding: false
+    parallel_generation: false
+    streaming_output: false
+  
+  target_devices:
+    - "cpu"
+    - "cuda"
+
+monitoring:
+  track_memory: true
+  track_gpu_usage: true
+  track_throughput: true
+  track_context_usage: false
+  track_expert_routing: false
+  memory_threshold: 0.9
+  loss_spike_threshold: 2.0
+  profile_steps: []
+  save_memory_snapshots: false
+  efficiency_monitoring: false
+
+adaptive_features:
+  complexity_detector:
+    enabled: false
+    
+  expert_routing:
+    num_experts: 1
+    routing_strategy: "simple"
+    load_balancing: false
+    
+  memory_management:
+    memory_tokens: 32
+    compression_ratio: 2
+    retention_policy: "simple"
+
+efficiency_modes:
+  rapid:
+    early_exit_threshold: 0.9
+    sparsity: 0.0
+    quantization: "fp32"
+  balanced:
+    early_exit_threshold: 0.95
+    sparsity: 0.0
+    quantization: "fp32"
+  quality:
+    early_exit_threshold: 0.99
+    sparsity: 0.0
+    quantization: "fp32"

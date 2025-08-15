@@ -1,0 +1,17 @@
+🚀 HIA-SYSTEM - RAPPORT DE BENCHMARK COMPLET
+============================================================
+
+Date: 2025-08-10 22:46:10
+
+📊 RÉSUMÉ EXÉCUTIF
+------------------------------
+tokenizer_rank: 5
+training_throughput: 1928.371301809154
+model_params: 7406880
+cuda_acceleration: Non disponible
+
+🏆 ACCOMPLISSEMENTS
+------------------------------
+
+🎯 RECOMMANDATIONS
+------------------------------

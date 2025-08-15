@@ -1,0 +1,221 @@
+# Configuration HIA Production - Version optimisée après debugging
+# Architecture hybride stable avec génération fonctionnelle
+
+model:
+  # Architecture optimisée pour production - dimensions compatibles
+  vocab_size: 3261
+  hidden_size: 512            # Testé et stable
+  num_layers: 32              # Augmenté pour plus de capacité
+  num_attention_heads: 8      # Testé et stable  
+  num_key_value_heads: 2      # GQA efficace
+  intermediate_size: 1024     # Testé et stable
+  max_position_embeddings: 16384
+
+  # Configuration Mamba optimisée - dimensions compatibles avec attention
+  mamba_d_state: 8           # Aligné avec num_attention_heads pour compatibilité
+  mamba_d_conv: 4            # Testé et stable
+  mamba_expand: 2            # Testé et stable
+
+  # Configuration Attention hiérarchique
+  sliding_window_size: 1024
+  hierarchical_levels: 3
+  dynamic_window: true
+  memory_tokens: 64
+
+  # Configuration générale stable
+  layer_norm_epsilon: 0.00001
+  use_cache: true
+  tie_word_embeddings: true
+
+  # Ratios d'architecture hybride optimisés
+  mamba_ratio: 0.6           # 60% Mamba pour efficacité
+  attention_ratio: 0.3       # 30% Attention pour qualité
+  mlp_ratio: 0.1            # 10% MLP pour diversité
+  adaptive_routing: true
+
+  # Optimisations architecture stables
+  attn_impl: "hierarchical_sdpa"
+  rope_theta: 10000.0
+  rope_scaling: "dynamic"
+  
+  # Fonctionnalités avancées stables
+  complexity_detection: true
+  expert_routing: true
+  early_exit: false          # Désactivé pour stabilité
+  cross_layer_sharing: true
+  
+  # Optimisations mémoire
+  low_rank_decomposition: true
+  dynamic_sparsity: 0.1
+  shared_embeddings: true
+  
+  # Support multi-modal
+  multimodal_support: true
+  visual_tokens: true
+  audio_tokens: true
+  code_tokens: true
+  structured_tokens: true
+
+  # Désactiver le décodage spéculatif pour éviter les conflits
+  speculative_decoding: false
+
+tokenizer:
+  vocab_size: 3261
+  adaptive_compression: true
+  min_compression_ratio: 2.5
+  max_compression_ratio: 10.0
+  use_bit_level: true
+  use_byte_level: true
+  use_char_level: true
+  use_subword_level: true
+  use_word_level: true
+  use_gpu: true
+  parallel_threads: 8
+  cache_size: 20000
+  granularity_predictor:
+    enabled: true
+    model_path: null
+    confidence_threshold: 0.75
+  training_data: null
+  training_config:
+    bit_bpe_merges: 1000
+    byte_span_epochs: 10
+    neural_bpe_merges: 2000
+
+data:
+  train_path: "data/train.jsonl"
+  val_path: "data/val.jsonl"
+  tokenizer_path: "outputs/hia_tokenizer"
+  max_train_samples: 10000       # Utiliser toutes les données
+  max_val_samples: 1000         # Utiliser toutes les données
+  max_length: 2048             # Augmenté pour de meilleures séquences
+  pad_token_id: 0
+  num_workers: 8
+  shuffle_buffer_size: 10000
+  cache_dir: "data/cache_production"
+
+training:
+  optimizer: "adamw_8bit"      # 8-bit pour efficacité mémoire
+  learning_rate: 0.0002        # Optimisé
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  warmup_steps: 50           # Warmup approprié
+  max_steps: 100             # Plus d'étapes pour convergence
+  scheduler: "cosine_with_warmup"
+  min_lr_ratio: 0.1
+  batch_size: 8                # Augmenté pour stabilité
+  eval_batch_size: 8
+  gradient_accumulation_steps: 4 # Total effective batch = 32
+
+  # Precision et mémoire
+  mixed_precision: "fp16"
+  gradient_checkpointing: true # Économie mémoire
+  activation_checkpointing: false
+  memory_efficient_attention: false
+
+  # Techniques d'entraînement
+  distillation: false
+  progressive_growing: false
+  layer_dropout: 0.0
+
+  # Sauvegarde et évaluation
+  save_steps: 1000
+  eval_steps: 200
+  logging_steps: 50
+  wandb_project: "hia-model-production"
+  log_level: "INFO"
+
+  # Optimisations runtime
+  compile_model: false         # Désactivé pour compatibilité
+  use_flash_attention: false
+  dataloader_num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+
+evaluation:
+  metrics:
+    - "perplexity"
+    - "bleu"
+  eval_datasets: []
+  max_eval_samples: 500
+  generation_max_length: 128
+  generation_temperature: 0.8
+  generation_top_p: 0.9
+  generation_top_k: 50
+  repetition_penalty: 1.1
+
+optimization:
+  kernel_fusion: false
+  memory_planning: true
+  pipeline_parallelism: false
+  tensor_parallelism: false
+  speculative_decoding: false
+  parallel_sampling: 1
+  cache_compression: "none"    # Désactivé pour éviter conflits
+  early_exit_threshold: 0.95
+  
+  quantization:
+    enabled: false
+  
+  pruning:
+    enabled: false
+    
+  knowledge_distillation:
+    enabled: false
+
+deployment:
+  export_formats:
+    - "pytorch"
+  
+  inference_optimization:
+    batch_size: 1
+    max_sequence_length: 2048
+    use_kv_cache: false        # Désactivé pour éviter conflits  
+    use_speculative_decoding: false
+    parallel_generation: false
+    streaming_output: false
+  
+  target_devices:
+    - "cpu"
+    - "cuda"
+
+monitoring:
+  track_memory: true
+  track_gpu_usage: true
+  track_throughput: true
+  track_context_usage: true
+  track_expert_routing: true
+  memory_threshold: 0.85
+  loss_spike_threshold: 2.0
+  profile_steps: [100, 500, 1000]
+  save_memory_snapshots: false
+  efficiency_monitoring: true
+
+adaptive_features:
+  complexity_detector:
+    enabled: true
+    window_size: 64
+    
+  expert_routing:
+    num_experts: 4
+    routing_strategy: "adaptive"
+    load_balancing: true
+    
+  memory_management:
+    memory_tokens: 64
+    compression_ratio: 2
+    retention_policy: "adaptive"
+
+efficiency_modes:
+  rapid:
+    early_exit_threshold: 0.9
+    sparsity: 0.1
+    quantization: "fp16"
+  balanced:
+    early_exit_threshold: 0.95
+    sparsity: 0.05
+    quantization: "fp16"
+  quality:
+    early_exit_threshold: 0.99
+    sparsity: 0.0
+    quantization: "fp32"
